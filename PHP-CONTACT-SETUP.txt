@@ -1,0 +1,39 @@
+CHINMAY PORTFOLIO — PHP CONTACT FORM SETUP
+
+WHAT CHANGED
+- Contact form now submits to send.php.
+- send.php validates the form and sends email using PHPMailer over authenticated Gmail SMTP.
+- Supabase certificate integration and the six portfolio sections are unchanged.
+- EmailJS has been removed.
+
+HOSTING REQUIREMENT
+PHP only runs on PHP-enabled hosting. GitHub Pages does not execute PHP. Netlify and Vercel static hosting do not run this PHP file as-is. Choose PHP hosting with PHP 8.1+ and outbound SMTP access.
+
+LOCAL SETUP
+1. Install PHP 8.1+ and Composer.
+2. Open a terminal in this folder and run: composer install --no-dev
+3. Copy config.example.php to config.php (replace the placeholder config.php).
+4. In config.php, set smtp_username to the Gmail account used for sending and smtp_password to its Google App Password. Keep to_email as chinmayrajurs@gmail.com.
+5. Run: php -S localhost:8000
+6. Open http://localhost:8000 and submit a test message. Do not open index.html directly using file://.
+
+GMAIL SMTP
+- Host: smtp.gmail.com
+- Port: 587
+- Encryption: STARTTLS (configured in send.php)
+- Use a Google App Password, NOT your normal Gmail password.
+- To create one, enable 2-Step Verification and visit https://myaccount.google.com/apppasswords while signed in.
+- Never share the App Password or put it in index.html/GitHub. If App Passwords are unavailable, use SMTP credentials supplied by your hosting provider.
+
+DEPLOYMENT
+1. Choose a PHP hosting plan supporting PHP 8.1+ and outbound SMTP on port 587.
+2. Upload index.html, send.php, .htaccess, images/, and vendor/ to the website folder (commonly public_html).
+3. Run composer install --no-dev on the server, or upload the vendor/ directory generated locally.
+4. Add your real config.php on the server. Prefer storing it outside the public web root and changing $configPath in send.php. If kept beside send.php, retain the supplied .htaccess protection.
+5. Confirm outbound SMTP is permitted and use HTTPS.
+6. Test the form on the deployed website.
+
+SECURITY
+- Never place your Gmail password/App Password in index.html.
+- Never upload a real config.php or vendor folder to a public GitHub repository.
+- Basic validation, honeypot and session cooldown are included; these are not a complete anti-spam service.

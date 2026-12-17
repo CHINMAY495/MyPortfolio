@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="portfolioApp" ng-controller="MainController" ng-class="{'light-theme': lightTheme}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chinmay — Computer Engineering student, Full Stack Developer and AI/ML enthusiast from Mysuru, Karnataka. Explore skills, certificates and projects.">
+  <meta name="keywords" content="Chinmay, portfolio, computer engineering, full stack developer, AI, machine learning, AngularJS, Supabase">
+  <meta name="author" content="Chinmay">
+  <meta name="theme-color" content="#050805">
+  <title>Chinmay | Full Stack Developer & AI/ML Enthusiast</title>
+  <style>
+    :root{color-scheme:dark;--bg:#050805;--panel:#0d140e;--panel2:#111b12;--text:#e8f5e8;--muted:#a9b9a9;--accent:#39ff14;--accent-soft:#1c8f26;--line:#244327;--shadow:0 14px 40px #0008}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Segoe UI",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;transition:background .25s,color .25s}
+    a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}button,input,textarea{font:inherit}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 6%;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.logo{font-size:1.25rem;font-weight:800;color:var(--accent);letter-spacing:.04em}.header-actions{display:flex;align-items:center;gap:12px}nav{display:flex;align-items:center;gap:clamp(10px,2vw,24px)}nav a{font-size:.94rem;color:var(--muted);font-weight:600}nav a:hover,nav a.active{color:var(--accent)}
+    .icon-button,.menu-button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 11px;cursor:pointer}.menu-button{display:none}
+    main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:54px 26px 70px}.page{display:none;animation:fadeIn .35s ease}.page.show{display:block}@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    h1,h2,h3{line-height:1.25}h1,h2{color:var(--accent)}h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 22px}h2{font-size:1.35rem;margin:28px 0 14px}h3{margin:0 0 8px}.muted,.subtle{color:var(--muted)}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:800}
+    .hero{min-height:64vh;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:42px}.hero-copy{max-width:690px}.hero h1{font-size:clamp(2.8rem,7vw,5rem);margin:8px 0}.hero h2{font-size:clamp(1.2rem,3vw,1.8rem);margin:0 0 16px;color:var(--text)}.typing{color:var(--accent);border-right:2px solid var(--accent);padding-right:4px}.hero p{max-width:650px;color:var(--muted);font-size:1.08rem}.photo-wrap{justify-self:center;padding:9px;border:2px solid var(--accent);border-radius:50%;box-shadow:0 0 38px #39ff1433}.photo{display:block;width:clamp(190px,25vw,280px);height:clamp(190px,25vw,280px);border-radius:50%;object-fit:cover;object-position:center 24%;border:5px solid var(--panel)}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#061006;border:1px solid var(--accent);border-radius:8px;padding:10px 19px;font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s}.button:hover{color:#061006;transform:translateY(-2px);box-shadow:0 7px 22px #39ff1433}.button.secondary{background:transparent;color:var(--accent)}.button.secondary:hover{background:var(--accent);color:#061006}
+    .socials{display:flex;flex-wrap:wrap;gap:15px;margin-top:22px;color:var(--muted);font-weight:650}.socials a{border-bottom:1px solid var(--line);padding-bottom:2px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}.card{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);min-width:0}.card:hover{border-color:var(--accent-soft)}.card p{color:var(--muted);margin:8px 0}.meta{font-size:.9rem;color:var(--muted)}.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.pill{font-size:.78rem;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--panel))}.status{display:inline-block;font-size:.76rem;font-weight:750;border-radius:99px;padding:4px 10px;background:#193c1d;color:#a9ff9b}.status.progress{background:#423417;color:#ffe2a1}
+    .about-copy{max-width:900px}.detail-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}.detail{padding:13px 15px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0}.detail strong{display:block;color:var(--accent);font-size:.85rem}.skill-group{margin:18px 0 26px}.skill-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.skill{background:var(--panel);padding:13px 15px;border:1px solid var(--line);border-radius:10px}.skill-top{display:flex;justify-content:space-between;gap:10px;font-weight:650}.skill-level{font-size:.82rem;color:var(--muted)}.bar{height:7px;margin-top:9px;background:#253127;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent-soft),var(--accent));border-radius:99px;animation:fillBar 1.1s ease forwards}.bar[data-level="Beginner"] span{width:35%}.bar[data-level="Intermediate"] span{width:65%}@keyframes fillBar{from{transform:scaleX(.05);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+    .project-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.text-link{font-weight:700;color:var(--accent);font-size:.9rem}.empty-note{padding:16px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+    form{display:grid;gap:14px;max-width:620px}.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.field label{display:block;font-weight:650;margin-bottom:5px}.field input,.field textarea{display:block;width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px 12px}.field textarea{resize:vertical}.form-status{min-height:1.5em;color:var(--accent)}.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:35px}.contact-details{display:grid;gap:12px;align-content:start}.contact-item{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow-wrap:anywhere}
+    footer{text-align:center;padding:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}.back-top{position:fixed;right:20px;bottom:20px;z-index:10;border-radius:50%;width:44px;height:44px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow)}
+    .light-theme{color-scheme:light;--bg:#f5faf4;--panel:#fff;--panel2:#f0f8ef;--text:#172319;--muted:#536354;--accent:#238b31;--accent-soft:#57a85e;--line:#cfe0cf;--shadow:0 10px 30px #173b1710}.light-theme header{background:color-mix(in srgb,var(--bg) 92%,transparent)}.light-theme .status{background:#e0f4df;color:#216a2a}.light-theme .status.progress{background:#fff0cf;color:#795515}.light-theme .bar{background:#dce8dc}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;gap:28px}.hero-copy{margin:auto}.photo-wrap{grid-row:1}.actions,.socials{justify-content:center}.contact-layout{grid-template-columns:1fr}header{padding:12px 5%}}
+    @media(max-width:680px){.menu-button{display:inline-flex}nav{display:none;position:absolute;left:0;right:0;top:100%;padding:14px 5% 18px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a{padding:10px 4px;border-bottom:1px solid var(--line)}main{padding:36px 18px 55px}.hero{min-height:auto;padding:18px 0 35px}.card{padding:18px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="#home">CHINMAY<span aria-hidden="true">.</span></a>
+    <div class="header-actions">
+      <button class="icon-button" type="button" ng-click="toggleTheme()" aria-label="Switch color theme">{{lightTheme ? '☾ Dark' : '☼ Light'}}</button>
+      <button class="menu-button" type="button" ng-click="toggleMenu()" aria-label="Toggle navigation" aria-expanded="{{menuOpen}}">☰</button>
+    </div>
+    <nav ng-class="{open:menuOpen}">
+      <a href="#home" ng-click="closeMenu()">Home</a><a href="#about" ng-click="closeMenu()">About Me</a><a href="#skills" ng-click="closeMenu()">Skills</a><a href="#certificates" ng-click="closeMenu()">Certificates</a><a href="#projects" ng-click="closeMenu()">Projects</a><a href="#contact" ng-click="closeMenu()">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <div class="page" id="page-home">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">Computer Engineering Student · MIT Mysore</div>
+          <h1>Hi, I'm Chinmay.</h1>
+          <h2><span class="typing" id="typed-role">Full Stack Developer</span></h2>
+          <p>I am a Computer Engineering student interested in building practical software solutions. I enjoy exploring full stack web development, artificial intelligence and machine learning, and turning ideas into useful applications.</p>
+          <div class="actions"><a class="button" href="#projects">Explore Projects</a><a class="button secondary" href="#contact">Contact Me</a></div>
+          <div class="socials"><a href="https://github.com/CHINMAY495" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/chinmay-789806432" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:chinmayrajurs@gmail.com">Email ↗</a></div>
+        </div>
+        <div class="photo-wrap"><img class="photo" src="images/profile.webp" alt="Professional portrait of Chinmay" width="280" height="280"></div>
+      </section>
+    </div>
+
+    <div class="page" id="page-about">
+      <div class="eyebrow">A little about me</div><h1>About Me</h1>
+      <div class="about-copy">
+        <p>I am a second-year Computer Engineering student at Maharaja Institute of Technology Mysore. I am interested in full stack web development, artificial intelligence and machine learning, and software engineering. I enjoy learning new technologies and applying my knowledge through academic and personal projects.</p>
+        <p>My long-term goal is to become an entrepreneur and independent developer, creating useful products and real-world applications. I am open to internship opportunities and collaborative projects where I can learn, contribute and grow.</p>
+      </div>
+      <h2>Education</h2>
+      <article class="card"><h3>Computer Engineering</h3><p>Maharaja Institute of Technology Mysore</p><p class="meta">Second Year · Expected Graduation: 2029</p><p class="meta">CGPA: 7.5</p></article>
+      <h2>Interests</h2>
+      <div class="pill-row"><span class="pill">Full Stack Web Development</span><span class="pill">Artificial Intelligence</span><span class="pill">Machine Learning</span><span class="pill">Real-world Applications</span><span class="pill">Software Engineering</span><span class="pill">Emerging Technologies</span></div>
+      <h2>At a Glance</h2>
+      <div class="detail-list"><div class="detail"><strong>Based in</strong>Nanjangud, Mysuru, Karnataka, India</div><div class="detail"><strong>Career Goal</strong>Entrepreneur and Independent Developer</div><div class="detail"><strong>Availability</strong>Open to internships and collaborative projects</div><div class="detail"><strong>Professional Focus</strong>Full Stack Development and AI/ML</div></div>
+      <h2>Achievement & Activities</h2>
+      <article class="card"><h3>1st Place – PregnoCare</h3><p>Recognised for the PregnoCare smart maternal healthcare monitoring prototype at the IDT first-semester MITM event. My contribution included smartband design, research and presentation.</p></article>
+      <article class="card" style="margin-top:14px"><h3>ARGHYA 3.0</h3><p>Participated in the event organised by the Department of CSE (AI & ML), Maharaja Institute of Technology Mysore.</p><p class="meta">1 October 2026</p></article>
+    </div>
+
+    <div class="page" id="page-skills">
+      <div class="eyebrow">Tools I work with</div><h1>Skills</h1><p class="muted">A snapshot of the technologies and tools I have learned so far. Proficiency labels reflect my current self-assessment.</p>
+      <section class="skill-group"><h2>Programming Languages</h2><div class="skill-list">
+        <div class="skill" ng-repeat="s in skills | filter:{group:'Programming Languages'}"><div class="skill-top"><span>{{s.name}}</span><span class="skill-level">{{s.level}}</span></div><div class="bar" data-level="{{s.level}}"><span></span></div></div>
+      </div></section>
+      <section class="skill-group"><h2>Frontend Development</h2><div class="skill-list">
+        <div class="skill" ng-repeat="s in skills | filter:{group:'Frontend Development'}"><div class="skill-top"><span>{{s.name}}</span><span class="skill-level">{{s.level}}</span></div><div class="bar" data-level="{{s.level}}"><span></span></div></div>
+      </div></section>
+      <section class="skill-group"><h2>Backend & Databases</h2><div class="skill-list">
+        <div class="skill" ng-repeat="s in skills | filter:{group:'Backend & Databases'}"><div class="skill-top"><span>{{s.name}}</span><span class="skill-level">{{s.level}}</span></div><div class="bar" data-level="{{s.level}}"><span></span></div></div>
+      </div></section>
+      <section class="skill-group"><h2>Development Tools & Platforms</h2><div class="skill-list">
+        <div class="skill" ng-repeat="s in skills | filter:{group:'Development Tools & Platforms'}"><div class="skill-top"><span>{{s.name}}</span><span class="skill-level">{{s.level}}</span></div><div class="bar" data-level="{{s.level}}"><span></span></div></div>
+      </div></section>
+    </div>
+
+    <div class="page" id="page-certificates">
+      <div class="eyebrow">Learning & recognition</div><h1>Certificates</h1>
+      <p class="muted">Certificates are loaded from the published records in Supabase. Use the View Certificate link to open a certificate.</p>
+      <div ng-controller="CertificateController">
+        <p class="muted" ng-if="message">{{message}}</p>
+        <div class="grid"><article class="card" ng-repeat="c in certificates"><h3>{{c.title}}</h3><p>{{c.issuer}} <span ng-if="c.date">· {{c.date}}</span></p><a class="button secondary" ng-if="c.url" ng-href="{{c.url}}" target="_blank" rel="noopener noreferrer">View Certificate ↗</a></article></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-projects">
+      <div class="eyebrow">Selected work</div><h1>Projects</h1><p class="muted">A selection of academic and personal projects. Project repository and demo links can be added when they are ready.</p>
+      <div class="grid">
+        <article class="card" ng-repeat="p in projects">
+          <div class="status" ng-class="{'progress':p.status==='Under Development'}">{{p.status}}</div><h3 style="margin-top:12px">{{p.name}}</h3><p>{{p.about}}</p><p class="meta" ng-if="p.role"><strong>My contribution:</strong> {{p.role}}</p><div class="pill-row"><span class="pill" ng-repeat="tag in p.tags">{{tag}}</span></div>
+          <div class="project-links"><a class="text-link" ng-if="p.github" ng-href="{{p.github}}" target="_blank" rel="noopener noreferrer">GitHub Source ↗</a><a class="text-link" ng-if="p.demo" ng-href="{{p.demo}}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="page" id="page-contact">
+      <div class="eyebrow">Let's connect</div><h1>Contact Me</h1><p class="muted">Have an opportunity, project idea or question? Send me a message.</p>
+      <div class="contact-layout">
+        <form id="contact-form">
+          <div class="field"><label for="from_name">Your Name</label><input id="from_name" name="from_name" autocomplete="name" required></div>
+          <div class="field"><label for="reply_to">Email Address</label><input id="reply_to" type="email" name="reply_to" autocomplete="email" required></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea></div>
+          <div class="hp-field" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="button" id="contact-submit" type="submit">Send Message</button><p class="form-status" id="form-status" role="status" aria-live="polite">Messages are sent securely through the website contact service.</p>
+        </form>
+        <div class="contact-details"><div class="contact-item"><strong>Email</strong><br><a href="mailto:chinmayrajurs@gmail.com">chinmayrajurs@gmail.com</a></div><div class="contact-item"><strong>GitHub</strong><br><a href="https://github.com/CHINMAY495" target="_blank" rel="noopener noreferrer">github.com/CHINMAY495 ↗</a></div><div class="contact-item"><strong>LinkedIn</strong><br><a href="https://www.linkedin.com/in/chinmay-789806432" target="_blank" rel="noopener noreferrer">linkedin.com/in/chinmay-789806432 ↗</a></div><div class="contact-item"><strong>Location</strong><br>Nanjangud, Mysuru, Karnataka, India</div></div>
+      </div>
+    </div>
+  </main>
+  <button class="back-top" id="back-top" type="button" aria-label="Back to top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <footer>&copy; <span ng-bind="year"></span> Chinmay. Built with curiosity and code.</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.8.3/angular.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script>
+    // Add your project-specific public configuration values here.
+    // Use only the Supabase publishable/anon key in a public website. Never expose a service-role/secret key.
+    var CONFIG = {
+      name: "Chinmay",
+      tagline: "Full Stack Developer | AI/ML Enthusiast",
+      supabaseUrl: "https://YOUR-PROJECT.supabase.co",
+      supabaseKey: "YOUR_PUBLISHABLE_KEY",
+      table: "certificates",
+      bucket: "certificates",
+      columns: { title: "title", issuer: "issuer", date: "issue_date", file: "file_url", published: "is_published" },
+    };
+
+    var app = angular.module("portfolioApp", []);
+    app.controller("MainController", function ($scope) {
+      $scope.site = CONFIG;
+      $scope.year = new Date().getFullYear();
+      $scope.lightTheme = false;
+      $scope.menuOpen = false;
+      $scope.toggleTheme = function () { $scope.lightTheme = !$scope.lightTheme; };
+      $scope.toggleMenu = function () { $scope.menuOpen = !$scope.menuOpen; };
+      $scope.closeMenu = function () { $scope.menuOpen = false; };
+      $scope.skills = [
+        {name:"C",level:"Intermediate",group:"Programming Languages"},
+        {name:"Java",level:"Beginner",group:"Programming Languages"},
+        {name:"Python",level:"Beginner",group:"Programming Languages"},
+        {name:"JavaScript",level:"Beginner",group:"Programming Languages"},
+        {name:"HTML",level:"Intermediate",group:"Frontend Development"},
+        {name:"CSS",level:"Beginner",group:"Frontend Development"},
+        {name:"AngularJS",level:"Beginner",group:"Frontend Development"},
+        {name:"Node.js",level:"Beginner",group:"Backend & Databases"},
+        {name:"Supabase",level:"Intermediate",group:"Backend & Databases"},
+        {name:"PostgreSQL",level:"Beginner",group:"Backend & Databases"},
+        {name:"MySQL",level:"Intermediate",group:"Backend & Databases"},
+        {name:"GitHub",level:"Beginner",group:"Development Tools & Platforms"},
+        {name:"VS Code",level:"Intermediate",group:"Development Tools & Platforms"},
+        {name:"Jupyter Notebook",level:"Intermediate",group:"Development Tools & Platforms"},
+        {name:"Google Colab",level:"Intermediate",group:"Development Tools & Platforms"}
+      ];
+      $scope.projects = [
+        {name:"PregnoCare – Smart Maternal Healthcare Monitoring System",about:"An academic prototype aimed at supporting maternal health monitoring through a smartband concept using IoT sensors and an Arduino board. The project focused on exploring how connected monitoring could contribute to maternal healthcare.",role:"Smartband design, research and presentation. Awarded 1st place at the IDT first-semester MITM event.",tags:["IoT","Arduino","Smartband","Healthcare Prototype"],status:"Completed",github:"",demo:""},
+        {name:"Vehicle Management System",about:"A web application for recording and managing vehicle details owned by a user. It supports adding, viewing, updating and deleting vehicle records, with Supabase used for backend data storage.",role:"Backend development",tags:["AngularJS","HTML","CSS","Supabase","CRUD"],status:"Completed",github:"",demo:""},
+        {name:"Diabetes Prediction – Machine Learning",about:"A team machine-learning project focused on predicting diabetes risk using input factors such as age, food habits and BMI.",role:"Frontend development",tags:["Python","C","Machine Learning"],status:"Under Development",github:"",demo:""},
+        {name:"College and Exam Management System",about:"An individual Core Java and Swing application planned to manage student records, attendance, examinations, internal assessment marks and results. Planned features include exam eligibility checks, IA performance analysis, timetable clash detection, semester progress tracking and automatic grade generation.",role:"Individual project",tags:["Core Java","Java Swing","Student Management","Examination"],status:"Under Development",github:"",demo:""},
+        {name:"Personal Portfolio Website",about:"A personal portfolio website presenting my profile, skills, certificates and projects. Certificate records are managed through Supabase, and the contact form is designed to send messages through EmailJS.",role:"Design and development",tags:["HTML","CSS","JavaScript","AngularJS","Supabase","EmailJS"],status:"Under Development",github:"",demo:""}
+      ];
+    });
+
+    app.controller("CertificateController", function ($scope) {
+      var col = CONFIG.columns;
+      $scope.certificates = [];
+      $scope.message = "Loading certificates from Supabase...";
+      function show(message, list) {
+        $scope.$evalAsync(function () { $scope.message = message; $scope.certificates = list || []; });
+      }
+      function fileUrl(db, path) {
+        if (!path || /^https?:/i.test(path)) return path;
+        return db.storage.from(CONFIG.bucket).getPublicUrl(path).data.publicUrl;
+      }
+      if (!window.supabase || CONFIG.supabaseUrl.indexOf("YOUR-PROJECT") !== -1 || CONFIG.supabaseKey === "YOUR_PUBLISHABLE_KEY") {
+        show("Add your Supabase project URL and publishable key in the CONFIG section to load certificates.");
+      } else {
+        (async function () {
+          try {
+            var db = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey);
+            var result = await db.from(CONFIG.table).select("*").eq(col.published, true);
+            if (result.error) throw result.error;
+            var list = (result.data || []).map(function (row) {
+              return {title:row[col.title],issuer:row[col.issuer],date:row[col.date],url:fileUrl(db,row[col.file])};
+            });
+            show(list.length ? "" : "No certificates are currently published.", list);
+          } catch (error) {
+            console.error("Supabase certificate loading error:", error);
+            show("Certificates could not be loaded. Check your Supabase URL, key, table, column names and access policies.");
+          }
+        })();
+      }
+    });
+  </script>
+  <script>
+    // Typing effect for the roles selected for the Home page.
+    (function () {
+      var el = document.getElementById("typed-role");
+      if (!el) return;
+      var roles = ["Full Stack Developer", "AI/ML Enthusiast", "Future Entrepreneur"];
+      var roleIndex = 0, charIndex = roles[0].length, deleting = false;
+      function type() {
+        var current = roles[roleIndex];
+        if (deleting) { charIndex--; el.textContent = current.slice(0, charIndex); }
+        else { charIndex++; el.textContent = current.slice(0, charIndex); }
+        var delay = deleting ? 45 : 85;
+        if (!deleting && charIndex === current.length) { deleting = true; delay = 1500; }
+        else if (deleting && charIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; delay = 300; }
+        window.setTimeout(type, delay);
+      }
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.setTimeout(type, 1800);
+    })();
+
+    // Contact form: send the message to the PHP SMTP endpoint.
+    var contactForm = document.getElementById("contact-form");
+    if (contactForm) {
+      contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (!contactForm.reportValidity()) return;
+        var status = document.getElementById("form-status");
+        var submitButton = document.getElementById("contact-submit");
+        status.textContent = "Sending your message...";
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+        try {
+          var formData = new FormData(contactForm);
+          var response = await fetch("send.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({
+              from_name: formData.get("from_name"),
+              reply_to: formData.get("reply_to"),
+              message: formData.get("message"),
+              website: formData.get("website")
+            })
+          });
+          var result = await response.json();
+          if (!response.ok || !result.success) throw new Error(result.message || "Your message could not be sent. Please try again.");
+          status.textContent = "Thank you! Your message has been sent successfully.";
+          contactForm.reset();
+        } catch (error) {
+          status.textContent = error.message || "Message not sent. Please try again later.";
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = "Send Message";
+        }
+      });
+    }
+
+    // Preserve the existing six-page hash navigation structure.
+    function showPage() {
+      var id = location.hash.slice(1);
+      if (!document.getElementById("page-" + id)) id = "home";
+      document.querySelectorAll(".page").forEach(function (page) { page.classList.toggle("show", page.id === "page-" + id); });
+      document.querySelectorAll("nav a").forEach(function (link) { link.classList.toggle("active", link.getAttribute("href") === "#" + id); });
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", showPage);
+    showPage();
+  </script>
+</body>
+</html>

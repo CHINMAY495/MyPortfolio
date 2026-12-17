@@ -1,0 +1,61 @@
+CHINMAY PORTFOLIO WEBSITE — SETUP GUIDE
+
+FILES
+- index.html: the website homepage and all six sections.
+- images/profile.webp: profile image used on the Home page.
+
+1) OPEN LOCALLY
+- Extract the ZIP file.
+- Keep the images folder beside index.html.
+- Double-click index.html to preview the website in a browser.
+- Internet access is required for AngularJS, Supabase and EmailJS CDN libraries.
+
+2) CONFIGURE SUPABASE CERTIFICATES
+- Open index.html in VS Code.
+- Find: var CONFIG = {
+- Replace supabaseUrl with your Supabase Project URL.
+- Replace supabaseKey with your Supabase publishable key (or legacy anon/public key).
+- Keep table and bucket names aligned with your actual Supabase setup.
+- Confirm columns match your table: title, issuer, issue_date, file_url, is_published.
+- The website reads only published rows (is_published = true).
+- Make sure your certificates Storage bucket allows public read access if using getPublicUrl(), and configure Row Level Security so only intended published certificate rows are publicly readable.
+- NEVER put a Supabase service_role/secret key in this public website.
+
+3) CONFIGURE EMAILJS CONTACT FORM
+- In EmailJS, create/configure an email service and an email template.
+- The template should use these form variables: from_name, reply_to, message.
+- Copy your EmailJS Service ID, Template ID and Public Key.
+- Replace emailService, emailTemplate and emailKey in the CONFIG object.
+- Test the form with a message you can safely receive. Do not put private account passwords in this file.
+
+4) ADD PROJECT LINKS LATER
+- In the $scope.projects list, each project has github and demo fields currently set to empty strings.
+- Add the real GitHub repository URL to github and a real deployed URL to demo when available.
+- Leave either field empty if you do not have that link yet.
+
+5) PUBLISH THE WEBSITE
+Option A — GitHub Pages:
+- Create/open a GitHub repository for the portfolio.
+- Upload index.html and the complete images folder to the repository root (not inside an extra nested folder).
+- Commit/push the files.
+- In GitHub: repository Settings > Pages > Build and deployment > Deploy from a branch.
+- Select the main branch and /(root), then Save.
+- Wait for GitHub Pages to publish and open the URL shown in Settings > Pages.
+
+Option B — Netlify:
+- Extract the ZIP on your computer.
+- In Netlify, choose Add new site > Deploy manually (or drag-and-drop deploy).
+- Upload the portfolio_site folder contents, ensuring index.html and images/ are at the published root.
+- Netlify will provide a public website URL.
+
+6) BEFORE SHARING
+- Check the site on desktop and mobile.
+- Test all six navigation links.
+- Test light/dark toggle.
+- Check the profile image loads.
+- Check certificates load from Supabase.
+- Submit a test contact form and confirm the email arrives.
+- Check every external link and project link.
+
+IMPORTANT
+The supplied website files are prepared with placeholders for account-specific Supabase and EmailJS values. They are not fully connected to your accounts until you enter those values and test the integrations.
